@@ -1,0 +1,6 @@
+.DS_Store
+# your data (remove this line to keep data in the repository)
+data/
+_probe.html
+_local.html
+_robot.html
