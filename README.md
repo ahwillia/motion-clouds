@@ -42,8 +42,8 @@ Each movie has its own random texture. The start screen sets how the **direction
 
 | setting | direction |
 |---|---|
-| `per_image` (default) | a different random direction for each of the three images |
-| `per_trial` | one random direction per trial, shared by the three images |
+| `per_trial` (default) | one random direction per trial, shared by the three images |
+| `per_image` | a different random direction for each of the three images |
 | `rightwards` | always rightwards |
 
 **What to look for.** Temporal frequency is speed × spatial frequency, so it is constant along the lines
@@ -52,8 +52,9 @@ threshold ellipses would be stretched along it. The paper's bias (finer textures
 them the same way.
 
 **Units and calibration.** Speed and spatial frequency are in image units, because the browser doesn't know the
-screen size or the viewing distance. Degrees follow from those: at the default scale an image is 256 device
-pixels wide, and `stimulus_ref` and `stimulus_probe` in the data give each point in image units. Luminance uses
+screen size or the viewing distance. Degrees follow from those: at the default scale an image is 512 device
+pixels wide (each image pixel is shown as 4 × 4 device pixels, and neighbouring images are 128 device pixels
+apart), and `stimulus_ref` and `stimulus_probe` in the data give each point in image units. Luminance uses
 a nominal gamma of 2.2. The same RMS contrast is not the same visibility at every spatial frequency.
 
 ## Running a session
@@ -62,7 +63,7 @@ Open `index.html` in Chrome (an internet connection is needed to fetch the core)
 Start. Answer with the up, left or right arrow key, or by clicking. The movies play for 1 second. Download the
 data at the end.
 
-Settings can go in the address, for example `index.html?direction=per_trial&trials=30`.
+Settings can go in the address, for example `index.html?direction=per_image&trials=30`.
 
 The movies have 60 frames per second and are smooth on a display that refreshes at 60 Hz or a multiple of it
 (120, 240). On other displays the task still runs at the right speed but the motion is uneven, and the data file

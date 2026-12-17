@@ -150,8 +150,8 @@
   }
 
   const DIRECTIONS = {
-    per_image: "a different random direction for each image",
     per_trial: "one random direction per trial, shared by the three images",
+    per_image: "a different random direction for each image",
     rightwards: "always rightwards",
   };
 
@@ -163,19 +163,24 @@
     axes: ["log2_speed", "log2_spatial_frequency"],
     config: {
       gamma: 2.2, background: MEAN, aperture: "circle", aperture_edge_px: 8,
+      // 1 image pixel = 4 x 4 device pixels, so an image is 512 device pixels wide, with 128 between neighbours
+      // (256 and 64 CSS pixels on a high-density display). On a display with one device pixel per CSS pixel the
+      // three images need a window about 1250 pixels high: use display_scale 3 there.
+      display_scale: 4, gap_px: 128,
       interleaved: { alpha: 0.3 },
       // The movies are made with cos, exp and log, whose last digits may differ between browsers, so a fingerprint
       // that differs from the one below (made in Chrome) only warns.
       fingerprint_mismatch: "warn",
     },
     options: [{
-      id: "direction", label: "Direction of motion", value: "per_image",
+      id: "direction", label: "Direction of motion", value: "per_trial",
       choices: Object.keys(DIRECTIONS).map(k => [k, k.replace("_", " ")]),
     }],
     condition: opt => `direction=${opt.direction} | speed=${SPEED}x2^x | sf=${SF}x2^y | B_Z=${B_Z} | t*=${T_STAR}`,
-    instructions: () => "You will see three patches of moving texture. Two are the same kind and one is different: it "
-      + "moves faster or slower, or its pattern is finer or coarser. The patches never match exactly, and they may "
-      + "move in different directions. Pick the odd one out.",
+    instructions: opt => "You will see three patches of moving texture. Two are the same kind and one is different: it "
+      + "moves faster or slower, or its pattern is finer or coarser. The patches never match exactly"
+      + (opt.direction === "per_image" ? ", and they move in different directions" : opt.direction === "per_trial"
+        ? "; all three move in the same direction, which changes from trial to trial" : "") + ". Pick the odd one out.",
     // The randomness of a trial: each image's noise seed and direction of motion (radians).
     trial(opt, rng) {
       const shared = 2 * Math.PI * rng.rand();
