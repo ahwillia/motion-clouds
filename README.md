@@ -9,8 +9,8 @@ of two motion clouds that differed in spatial frequency, and found that higher s
 faster. Here the same two variables span a plane, and the thresholds around each point of it are measured in
 every direction.
 
-The task itself is the [oddity](https://github.com/ahwillia/oddity) core, loaded at a fixed version (`v0.2.0`,
-the first that plays movies). This repository holds only the stimuli (`stimulus.js`) and the page that starts
+The task itself is the [oddity](https://github.com/ahwillia/oddity) core, loaded at a fixed version (`v0.6.2`).
+This repository holds only the stimuli (`stimulus.js`) and the page that starts
 the task (`index.html`).
 
 ## The stimuli
@@ -69,6 +69,10 @@ The movies have 60 frames per second and are smooth on a display that refreshes 
 (120, 240). On other displays the task still runs at the right speed but the motion is uneven, and the data file
 gets a `frame_rate_mismatch` warning. Trials on which a movie frame was never shown are flagged
 `skipped_frames`.
+
+**If an image looks wrong:** add `debug=1` to the address. The images then stay up until you answer, with no pause
+between trials, and pressing **C** before answering saves a PNG of what the three canvases hold and says whether
+it is what the code computed. Debug sessions are not data.
 
 ## Changing the stimuli
 
