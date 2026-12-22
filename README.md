@@ -9,7 +9,7 @@ of two motion clouds that differed in spatial frequency, and found that higher s
 faster. Here the same two variables span a plane, and the thresholds around each point of it are measured in
 every direction.
 
-The task itself is the [oddity](https://github.com/ahwillia/oddity) core, loaded at a fixed version (`v0.6.2`).
+The task itself is the [oddity](https://github.com/ahwillia/oddity) core, loaded at a fixed version (`v0.6.3`).
 This repository holds only the stimuli (`stimulus.js`) and the page that starts
 the task (`index.html`).
 
